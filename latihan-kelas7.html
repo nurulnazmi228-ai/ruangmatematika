@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Soal Matematika – Kelas 7</title>
+<style>
+:root{--bg:#f6f7fb;--c:#fff;--t:#1d2433;--m:#5b6477;--a:#2457d6;--l:#dde2ee;--s:#e8efff}
+@media(prefers-color-scheme:dark){:root{--bg:#10141d;--c:#181e2b;--t:#e8ecf5;--m:#9aa5bb;--a:#7ea2ff;--l:#2b3448;--s:#1f2c4d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--c);border-bottom:1px solid var(--l);padding:10px 16px}
+header h1{font-size:1.1rem;margin:0}
+header small{color:var(--m)}
+.bar{height:6px;background:var(--l);border-radius:3px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--a);transition:width .2s}
+main{max-width:760px;margin:0 auto;padding:16px}
+.nm{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.nm input{flex:1;padding:10px;border:1px solid var(--l);border-radius:8px;background:var(--c);color:var(--t);font:inherit}
+section{margin-bottom:24px}
+section h2{font-size:1.05rem;margin:0 0 6px;color:var(--a)}
+.k{font-size:.9rem;color:var(--m);background:var(--s);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+.q{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:12px;margin-bottom:10px}
+.q p{margin:0 0 8px}
+.q b.n{color:var(--a)}
+.h{font-size:.85rem;color:var(--m);margin:-4px 0 8px}
+label.o{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--l);border-radius:8px;margin-top:6px;cursor:pointer}
+label.o:has(input:checked){background:var(--s);border-color:var(--a)}
+label.o input{margin-top:5px}
+.bs{width:100%;border-collapse:collapse;font-size:.95rem}
+.bs td,.bs th{border-top:1px solid var(--l);padding:8px 4px;text-align:left}
+.bs th{text-align:center;color:var(--m);font-weight:500;width:56px}
+.bs td.r{text-align:center}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 40px}
+button{padding:10px 16px;border-radius:8px;border:1px solid var(--a);background:var(--a);color:#fff;font:inherit;cursor:pointer}
+button.g{background:none;color:var(--a)}
+#msg{color:var(--m);font-size:.9rem;align-self:center}
+.o.c{border-color:#1a9c55;background:rgba(26,156,85,.16)}
+.o.w{border-color:#d33;background:rgba(220,50,50,.14)}
+.f{margin-top:8px;font-size:.92rem;border-radius:8px;padding:8px 10px}
+.f.y{background:rgba(26,156,85,.16)}
+.f.x{background:rgba(220,50,50,.1)}
+.sc{display:flex;gap:14px;align-items:center;background:var(--s);border:1px solid var(--a);border-radius:12px;padding:14px;margin-bottom:16px}
+.sc .big{font-size:2.4rem;font-weight:700;color:var(--a)}
+</style>
+</head>
+<body>
+<header>
+<h1>Latihan Soal Matematika</h1>
+<small>Kelas 7 · <span id="cnt">0</span> dari 30 soal terjawab</small>
+<div class="bar"><i id="pb"></i></div>
+</header>
+<main>
+<div class="nm"><label for="nama">Nama:</label><input id="nama" placeholder="Tulis namamu"></div>
+<div id="res"></div>
+<div id="root"></div>
+<div class="act">
+<button id="salin">Salin rekap jawabanku</button>
+<button class="g" id="reset">Ulangi dari awal</button>
+<span id="msg"></span>
+</div>
+</main>
+<script>
+const S=[
+{t:"Operasi Hitung Bilangan Bulat",k:"Peserta didik dapat menyelesaikan operasi hitung (tambah, kurang, kali, bagi) pada bilangan bulat, termasuk operasi campuran.",q:[
+{q:"Hasil dari −12 + 7 adalah …",o:["−19","5","−5","19"]},
+{q:"Nilai dari −4 × (−3 + 9) − 15 : (−5) adalah …",o:["−21","21","−27","27"]}]},
+{t:"Membandingkan dan Mengurutkan Bilangan Bulat",k:"Peserta didik dapat membandingkan dan mengurutkan bilangan bulat serta hasil operasinya.",q:[
+{q:"Urutan bilangan 2, −6, 0, −1, 5 dari yang terbesar ke terkecil adalah …",o:["−6, −1, 0, 2, 5","5, 2, 0, −1, −6","5, 2, −1, 0, −6","0, −1, −6, 2, 5"]},
+{q:"Tanda yang tepat untuk melengkapi titik-titik berikut 6 − (−2) … 6 + 2 adalah …",o:[">","<","=","≠"]},
+{q:"Tanda yang tepat untuk melengkapi titik-titik berikut 18 − 5 … 6 × 3 adalah …",o:[">","=","<","≥"]}]},
+{t:"Soal Cerita Bilangan Bulat",k:"Peserta didik dapat menyelesaikan masalah kontekstual (suhu, untung–rugi, skor) yang berkaitan dengan bilangan bulat.",q:[
+{q:"Suhu di dalam ruang pendingin −6 °C. Setelah pintu dibuka, suhunya naik 9 °C. Suhu di ruang pendingin sekarang adalah …",o:["3 °C","−3 °C","15 °C","−15 °C"]},
+{q:"Sebuah toko mencatat hasil penjualan: Senin untung Rp50.000, Selasa rugi Rp35.000, Rabu rugi Rp10.000, dan Kamis untung Rp25.000. Hasil keseluruhan selama empat hari adalah …",o:["Untung Rp120.000","Rugi Rp30.000","Untung Rp30.000","Rugi Rp20.000"]},
+{q:"Skor awal seorang peserta lomba adalah 15. Setiap jawaban salah mengurangi 2 poin dan setiap jawaban benar menambah 5 poin. Peserta tersebut menjawab 4 soal salah dan 3 soal benar. Skor akhirnya adalah …",o:["−8","22","38","28"]}]},
+{t:"Sifat Operasi Hitung",k:"Peserta didik dapat menentukan kebenaran pernyataan berdasarkan sifat operasi hitung (komutatif, asosiatif, distributif).",q:[
+{q:"Pernyataan yang salah adalah …",o:["(2 + 3) + 4 = 2 + (3 + 4)","5 × 4 = 4 × 5","6 : 3 = 3 : 6","3(4 + 5) = 12 + 15"]}]},
+{t:"Unsur-Unsur Bentuk Aljabar",k:"Peserta didik dapat menentukan variabel, koefisien, konstanta, dan suku sejenis pada bentuk aljabar.",q:[
+{q:"Pada bentuk aljabar 9p − 4q + 6, koefisien q adalah …",o:["4","6","−4","9"]},
+{q:"Pasangan suku sejenis pada bentuk aljabar 5x + 3y − 2x + 8 adalah …",o:["5x dan 3y","5x dan −2x","3y dan 8","−2x dan 8"]},
+{q:"Konstanta pada bentuk aljabar 5a − 7b + 9 adalah …",o:["5","−7","9","14"]}]},
+{t:"Penggunaan Variabel dan Substitusi",k:"Peserta didik dapat menjelaskan makna variabel dan menentukan nilai bentuk aljabar dalam konteks sehari-hari.",q:[
+{q:"Bu Dina menyebut banyak telur yang terjual setiap hari dengan huruf t. Alasan paling tepat memakai huruf t adalah …",o:["Banyak telur sudah pasti sama setiap hari","Huruf lebih mudah dibaca daripada angka","Banyak telur yang terjual berubah-ubah setiap hari","Aturan penulisan harus memakai huruf"]},
+{q:"Tarif parkir = 2.000 + 1.500j rupiah (j = lama parkir dalam jam). Tarif parkir untuk 6 jam adalah …",o:["Rp21.000","Rp11.000","Rp9.000","Rp8.000"]}]},
+{t:"Operasi Penjumlahan dan Pengurangan Bentuk Aljabar",k:"Peserta didik dapat menjumlahkan dan mengurangkan bentuk aljabar, termasuk dalam soal cerita.",q:[
+{q:"Hasil dari (3a + 8) + (5a − 3) adalah …",o:["8a + 11","8a + 5","8a − 5","2a + 5"]},
+{q:"Hasil dari (9m − 3n) − (4m − 6n) adalah …",o:["5m − 9n","13m − 9n","5m + 3n","5m − 3n"]},
+{q:"Bu Sari menjual (3a + 4j) kg buah pada pagi hari dan (5a + 2j) kg pada sore hari (a = apel, j = jeruk). Total penjualan dua waktu tersebut adalah …",o:["6a + 8j","14aj","8a + 2j","8a + 6j"]},
+{q:"Hasil dari (8y + 3) − (5y − 4) adalah …",o:["3y − 1","3y − 7","3y + 7","13y + 7"]}]},
+{t:"Pertidaksamaan Linear Satu Variabel (Mengenal dan Menuliskan)",k:"Peserta didik dapat membedakan pertidaksamaan dari kalimat lain dan menuliskan kalimat verbal menjadi pertidaksamaan.",q:[
+{q:"Kalimat “y tidak lebih dari 12” ditulis dengan …",o:["y < 12","y > 12","y ≤ 12","y ≥ 12"]},
+{q:"Kalimat berikut yang merupakan pertidaksamaan linear satu variabel (PtLSV) adalah …",o:["a + b ≤ 9","3x + 1 = 10","m² < 25","6 − 2y ≥ 4"]},
+{q:"Kalimat berikut yang merupakan pertidaksamaan adalah …",o:["4k + 1","4k + 1 ≥ 9","4k + 1 = 9","4 + 1 = 5"]}]},
+{t:"Model Pertidaksamaan dari Soal Cerita",k:"Peserta didik dapat menyusun pertidaksamaan linear satu variabel dari masalah kontekstual.",q:[
+{q:"Dina membawa uang Rp50.000 untuk membeli n buku tulis seharga Rp6.000 per buku. Total harga buku tidak boleh melebihi uang yang dibawa. Pertidaksamaan yang sesuai adalah …",o:["6.000 + n ≤ 50.000","6.000n ≤ 50.000","6.000n ≥ 50.000","6.000n < 50.000"]},
+{q:"Sebuah perahu dapat memuat beban paling banyak 300 kg. Pak Joko bermassa 65 kg naik perahu sambil membawa x keranjang ikan, masing-masing bermassa 20 kg. Pertidaksamaan yang sesuai adalah …",o:["20x + 65 ≥ 300","20(x + 65) ≤ 300","65x + 20 ≤ 300","20x + 65 ≤ 300"]}]},
+{t:"Persamaan Linear Satu Variabel",k:"Peserta didik dapat menentukan penyelesaian persamaan linear satu variabel.",q:[
+{q:"Penyelesaian persamaan 4x − 9 = 15 adalah …",o:["3","4","6","24"]},
+{q:"Penyelesaian persamaan 4x − 5 = x + 13 adalah …",o:["6","4","8","18"]},
+{q:"Penyelesaian persamaan 3(x + 2) = 5x − 8 adalah …",o:["1","7","14","−7"]}]},
+{t:"Soal Cerita Persamaan Linear Satu Variabel",k:"Peserta didik dapat menyelesaikan masalah kontekstual yang berkaitan dengan persamaan linear satu variabel.",q:[
+{q:"Empat buah buku tulis dan satu pulpen seharga Rp2.000 dibayar dengan uang Rp30.000. Harga satu buku tulis adalah …",o:["Rp8.000","Rp7.000","Rp28.000","Rp32.000"]}]},
+{t:"Pilihan Ganda Kompleks",k:"Peserta didik dapat menentukan semua pernyataan yang benar tentang bentuk aljabar dan penyelesaian persamaan.",q:[
+{m:1,q:"Perhatikan bentuk aljabar 4a − 6b + 5c + 7. Pernyataan yang benar adalah …",o:["Banyak suku pada bentuk itu adalah 3","Koefisien b adalah −6","Konstantanya adalah 7","4a dan 5c merupakan suku sejenis"]},
+{m:1,q:"Persamaan yang memiliki penyelesaian x = 3 adalah …",o:["2x + 5 = 9","3x − 2 = 7","x + 8 = 3x − 1","4x − 5 = x + 4"]}]},
+{t:"Benar atau Salah",k:"Peserta didik dapat menentukan kebenaran pernyataan tentang operasi dan konteks bilangan bulat.",q:[
+{b:1,q:"Perhatikan pernyataan tentang bilangan bulat berikut.",s:["Suhu 2 °C yang turun 7 °C menjadi −9 °C","Selisih suhu 3 °C dan −5 °C adalah 8 °C","Utang Rp48.000 (ditulis −48) dibagi rata kepada 6 orang, sehingga tiap orang menanggung −8","Hasil −12 + 5 lebih besar daripada hasil −2 − 4"]}]}
+];
+const L="ABCD",SK="lsm-kelas7",root=document.getElementById("root"),res=document.getElementById("res");
+const KEY=[2,2,1,2,2,0,2,1,2,2,1,2,2,1,1,2,3,2,2,3,1,1,3,2,0,1,1,[1,2],[1,3],["S","B","B","S"]];
+const EXP=[
+"Selisih 12 dan 7 adalah 5. Tandanya mengikuti bilangan yang lebih besar (−12), jadi hasilnya −5.",
+"−3 + 9 = 6, maka −4 × 6 = −24. Lalu −15 : (−5) = 3. Jadi −24 − 3 = −27.",
+"Urutan dari terbesar: 5, 2, 0, −1, −6. Pada bilangan negatif, makin besar angkanya makin kecil nilainya.",
+"6 − (−2) = 6 + 2 = 8, sehingga 8 = 8.",
+"18 − 5 = 13 dan 6 × 3 = 18. Karena 13 lebih kecil dari 18, tandanya <.",
+"Suhu naik berarti ditambah: −6 + 9 = 3 °C.",
+"50.000 − 35.000 − 10.000 + 25.000 = 30.000. Hasil positif berarti untung.",
+"Skor akhir = 15 − (4 × 2) + (3 × 5) = 15 − 8 + 15 = 22.",
+"6 : 3 = 2, sedangkan 3 : 6 = ½. Pembagian tidak bersifat komutatif (tidak boleh ditukar).",
+"Koefisien adalah angka di depan variabel beserta tandanya. Pada −4q, koefisien q adalah −4.",
+"Suku sejenis memiliki variabel yang sama, yaitu 5x dan −2x.",
+"Konstanta adalah suku yang tidak memuat variabel, yaitu 9.",
+"Huruf dipakai untuk menyatakan nilai yang belum tetap atau dapat berubah-ubah (variabel).",
+"2.000 + 1.500 × 6 = 2.000 + 9.000 = 11.000.",
+"Jumlahkan suku sejenis: 3a + 5a = 8a dan 8 − 3 = 5, jadi 8a + 5.",
+"9m − 3n − 4m + 6n. Karena −(−6n) = +6n, hasilnya 5m + 3n.",
+"Jumlahkan suku sejenis: apel 3a + 5a = 8a, jeruk 4j + 2j = 6j. Jadi 8a + 6j.",
+"8y + 3 − 5y + 4. Karena −(−4) = +4, hasilnya 3y + 7.",
+"“Tidak lebih dari 12” berarti paling besar 12, ditulis y ≤ 12.",
+"PtLSV memiliki satu variabel berpangkat satu dan tanda ketidaksamaan. a + b punya dua variabel, m² berpangkat dua, dan 3x + 1 = 10 adalah persamaan.",
+"Pertidaksamaan memuat tanda <, >, ≤, atau ≥, yaitu 4k + 1 ≥ 9.",
+"Total harga 6.000n tidak boleh melebihi 50.000, maka 6.000n ≤ 50.000.",
+"Beban total = 20x + 65 dan paling banyak 300 kg, maka 20x + 65 ≤ 300.",
+"4x − 9 = 15 → 4x = 24 → x = 6.",
+"4x − 5 = x + 13 → 4x − x = 13 + 5 → 3x = 18 → x = 6.",
+"3x + 6 = 5x − 8 → 6 + 8 = 5x − 3x → 14 = 2x → x = 7.",
+"4b + 2.000 = 30.000 → 4b = 28.000 → b = 7.000.",
+"Ada 4 suku (4a, −6b, 5c, 7). Koefisien b adalah −6 dan konstantanya 7. 4a dan 5c bukan suku sejenis karena variabelnya berbeda.",
+"Substitusi x = 3: 2x + 5 = 11 (bukan 9); 3x − 2 = 7 (benar); x + 8 = 11 dan 3x − 1 = 8 (tidak sama); 4x − 5 = 7 dan x + 4 = 7 (benar).",
+["2 − 7 = −5, bukan −9, jadi pernyataan Salah.","3 − (−5) = 3 + 5 = 8, jadi pernyataan Benar.","−48 : 6 = −8, jadi pernyataan Benar.","−12 + 5 = −7 dan −2 − 4 = −6. Karena −7 lebih kecil dari −6, pernyataan Salah."]
+];
+let ans={},nama="",G=false,SC=0;
+const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+try{const d=JSON.parse(localStorage.getItem(SK)||"{}");ans=d.a||{};nama=d.n||""}catch(x){}
+function save(){try{localStorage.setItem(SK,JSON.stringify({a:ans,n:nama}))}catch(x){}}
+const qs=()=>S.flatMap(s=>s.q);
+function done(n,q){const a=ans[n];if(!a)return false;return q.b?a.filter(Boolean).length==4:q.m?a.length>0:true}
+function ok(n,q){const a=ans[n],k=KEY[n-1];if(q.b)return k.every((v,j)=>a[j]==v);if(q.m)return a.length==k.length&&k.every(j=>a.includes(j));return +a==k}
+function fb(n,q){
+ if(ok(n,q))return `<div class="f y">✓ Benar</div>`;
+ const a=ans[n],k=KEY[n-1];let r;
+ if(q.b)r=q.s.map((t,j)=>a[j]==k[j]?"":`• Pernyataan ${j+1}: ${e(EXP[n-1][j])}`).filter(Boolean).join("<br>");
+ else r=`Jawaban benar: ${e((q.m?k:[k]).map(j=>L[j]+". "+q.o[j]).join("; "))}<br>Pembahasan: ${e(EXP[n-1])}`;
+ return `<div class="f x">✗ Belum tepat.<br>${r}</div>`;
+}
+function render(){
+ const Q=qs();G=Q.every((q,i)=>done(i+1,q));
+ let h="",N=0,right=0;
+ S.forEach((s,i)=>{
+  h+=`<section><h2>${i+1}. ${e(s.t)}</h2><div class="k"><b>Kisi-kisi:</b> ${e(s.k)}</div>`;
+  s.q.forEach(q=>{
+   const n=++N,a=ans[n],k=KEY[n-1],d=G?" disabled":"";
+   if(G&&ok(n,q))right++;
+   h+=`<div class="q"><p><b class="n">${n}.</b> ${e(q.q)}</p>`;
+   if(q.b){
+    h+=`<table class="bs"><tr><th></th><th>Benar</th><th>Salah</th></tr>`;
+    q.s.forEach((t,j)=>{const m=G?(a[j]==k[j]?" ✓":" ✗"):"";
+     h+=`<tr><td>${e(t)}${m}</td>`+["B","S"].map(v=>`<td class="r"><input type="radio" name="q${n}s${j}" data-n="${n}" data-j="${j}" value="${v}"${a&&a[j]==v?" checked":""}${d}></td>`).join("")+`</tr>`});
+    h+=`</table>`;
+   }else{
+    if(q.m)h+=`<div class="h">Pilih semua jawaban yang benar (lebih dari satu).</div>`;
+    q.o.forEach((t,j)=>{
+     const c=q.m?(a&&a.includes(j)):(a===String(j));
+     const r=G?((q.m?k.includes(j):k==j)?" c":(c?" w":"")):"";
+     h+=`<label class="o${r}"><input type="${q.m?"checkbox":"radio"}" name="q${n}" data-n="${n}" value="${j}"${c?" checked":""}${d}><span>${L[j]}. ${e(t)}</span></label>`;
+    });
+   }
+   if(G)h+=fb(n,q);
+   h+=`</div>`;
+  });
+  h+=`</section>`;
+ });
+ root.innerHTML=h;
+ document.getElementById("nama").value=nama;
+ if(G){SC=Math.round(right/Q.length*100);
+  const m=SC>=80?"Bagus sekali!":SC>=60?"Sudah baik. Pelajari pembahasan soal yang belum tepat.":"Ayo pelajari pembahasannya, lalu coba lagi.";
+  res.innerHTML=`<div class="sc"><div class="big">${SC}</div><div><b>Nilaimu</b> · ${right} dari ${Q.length} soal benar<br>${m}<br><small>Gulir ke bawah untuk melihat pembahasan.</small></div></div>`}
+ else res.innerHTML="";
+ prog();
+}
+function prog(){
+ const Q=qs();let c=0;Q.forEach((q,i)=>{if(done(i+1,q))c++});
+ document.getElementById("cnt").textContent=c;
+ document.getElementById("pb").style.width=(c/Q.length*100)+"%";
+}
+root.addEventListener("change",ev=>{
+ const t=ev.target,n=+t.dataset.n;if(!n||G)return;const q=qs()[n-1];
+ if(q.b){const a=ans[n]||[null,null,null,null];a[+t.dataset.j]=t.value;ans[n]=a}
+ else if(q.m){const a=ans[n]||[];const j=+t.value;ans[n]=t.checked?[...new Set([...a,j])]:a.filter(x=>x!=j)}
+ else ans[n]=t.value;
+ save();
+ if(qs().every((q,i)=>done(i+1,q))){render();res.scrollIntoView({behavior:"smooth"})}else prog();
+});
+document.getElementById("nama").addEventListener("input",ev=>{nama=ev.target.value;save()});
+function rekap(){
+ let r=`Latihan Soal Matematika – Kelas 7\nNama: ${nama||"-"}\n`;
+ if(G)r+=`Nilai: ${SC}\n`;
+ qs().forEach((q,i)=>{
+  const a=ans[i+1];let v="-";
+  if(a){v=q.b?a.map(x=>x||"-").join(", "):q.m?a.slice().sort().map(j=>L[j]).join(", ")||"-":L[+a]}
+  r+=`${i+1}. ${v}${G?(ok(i+1,q)?" ✓":" ✗"):""}\n`;
+ });
+ return r;
+}
+const msg=document.getElementById("msg");
+document.getElementById("salin").onclick=async()=>{
+ const r=rekap();
+ try{await navigator.clipboard.writeText(r);msg.textContent="Rekap tersalin."}
+ catch(x){prompt("Salin rekap jawabanmu:",r)}
+};
+document.getElementById("reset").onclick=()=>{
+ if(confirm("Hapus semua jawaban dan mulai dari awal?")){ans={};save();render();scrollTo(0,0);msg.textContent=""}
+};
+render();
+</script>
+</body>
+</html>
